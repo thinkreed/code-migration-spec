@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "knowledge.schema.json",
+  "title": "Knowledge Unit",
+  "description": "Schema for migration knowledge unit",
+  "type": "object",
+  "required": ["source", "target", "mapping"],
+  "properties": {
+    "source": {
+      "type": "object",
+      "description": "Source platform/language/framework info",
+      "properties": {
+        "platform": { "type": "string" },
+        "language": { "type": "string" },
+        "framework": { "type": "string" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "description": "Target platform/language/framework info",
+      "properties": {
+        "platform": { "type": "string" },
+        "language": { "type": "string" },
+        "framework": { "type": "string" }
+      }
+    },
+    "mapping": {
+      "type": "array",
+      "description": "Mapping rules from source to target",
+      "items": {
+        "type": "object",
+        "required": ["source", "target"],
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Source element (API, class, pattern)"
+          },
+          "target": {
+            "type": "string",
+            "description": "Target element"
+          },
+          "transform": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": { "type": "string" },
+                "to": { "type": "string" }
+              }
+            },
+            "description": "Transformation rules"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Additional notes"
+          }
+        }
+      }
+    },
+    "examples": {
+      "type": "array",
+      "description": "Code examples",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_code": { "type": "string" },
+          "target_code": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}

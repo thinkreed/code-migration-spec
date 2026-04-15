@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "skill.schema.json",
+  "title": "Skill Definition",
+  "description": "Schema for skill definition (SKILL.md YAML frontmatter)",
+  "type": "object",
+  "required": ["name", "description", "compatibility", "version", "tags"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Skill identifier name",
+      "pattern": "^[a-z][a-z0-9-]*[a-z0-9]$"
+    },
+    "description": {
+      "type": "string",
+      "description": "Brief description of the skill",
+      "maxLength": 200
+    },
+    "compatibility": {
+      "type": "string",
+      "description": "Compatibility requirement (e.g., 'Python 3.8+', 'Any LLM/Agent')"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version number"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags for categorization and search"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "description": "Domain category"
+        },
+        "author": {
+          "type": "string",
+          "description": "Skill author"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Required skills"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "type": { "type": "string" },
+              "required": { "type": "boolean" },
+              "description": { "type": "string" }
+            }
+          },
+          "description": "Skill inputs definition"
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "type": { "type": "string" },
+              "format": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          },
+          "description": "Skill outputs definition"
+        }
+      }
+    }
+  }
+}

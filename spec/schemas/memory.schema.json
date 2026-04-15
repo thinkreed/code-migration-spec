@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "memory.schema.json",
+  "title": "Memory File",
+  "description": "Schema for memory file (YAML frontmatter in memory/*.md)",
+  "type": "object",
+  "required": ["name", "description", "type", "created"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Memory name/title",
+      "maxLength": 100
+    },
+    "description": {
+      "type": "string",
+      "description": "One-line description for MEMORY.md index",
+      "maxLength": 150
+    },
+    "type": {
+      "type": "string",
+      "enum": ["user", "feedback", "project", "reference"],
+      "description": "Memory type category"
+    },
+    "created": {
+      "type": "string",
+      "format": "date",
+      "description": "Creation date (YYYY-MM-DD)"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date",
+      "description": "Last update date"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags for search"
+    },
+    "project": {
+      "type": "string",
+      "description": "Associated project name (for project type)"
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["local", "global", "shared"],
+      "default": "local",
+      "description": "Memory scope"
+    }
+  }
+}

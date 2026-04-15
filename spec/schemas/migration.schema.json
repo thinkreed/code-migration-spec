@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "migration.schema.json",
+  "title": "Migration Task",
+  "description": "Schema for code migration task definition",
+  "type": "object",
+  "required": ["source", "target", "stages"],
+  "properties": {
+    "source": {
+      "type": "object",
+      "description": "Source code information",
+      "required": ["platform", "language"],
+      "properties": {
+        "platform": {
+          "type": "string",
+          "description": "Source platform (e.g., Android, iOS, Web)"
+        },
+        "language": {
+          "type": "string",
+          "description": "Source language (e.g., Java, Kotlin, Swift)"
+        },
+        "framework": {
+          "type": "string",
+          "description": "Source framework (e.g., React, Vue, Flutter)"
+        },
+        "repo_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Source repository URL"
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "description": "Target code information",
+      "required": ["platform", "language"],
+      "properties": {
+        "platform": {
+          "type": "string",
+          "description": "Target platform (e.g., HarmonyOS, Web, iOS)"
+        },
+        "language": {
+          "type": "string",
+          "description": "Target language (e.g., ArkTS, TypeScript, Swift)"
+        },
+        "framework": {
+          "type": "string",
+          "description": "Target framework"
+        },
+        "output_dir": {
+          "type": "string",
+          "description": "Output directory path"
+        }
+      }
+    },
+    "stages": {
+      "type": "array",
+      "description": "Migration stages to execute",
+      "items": {
+        "type": "string",
+        "enum": ["preparation", "preprocessing", "task-splitting", "architecture-design", "execution", "verification", "delivery"]
+      }
+    },
+    "status": {
+      "type": "object",
+      "description": "Migration status tracking",
+      "properties": {
+        "current_stage": {
+          "type": "string",
+          "description": "Current stage name"
+        },
+        "completed_stages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of completed stages"
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "artifact.schema.json"
+          },
+          "description": "Produced artifacts"
+        }
+      }
+    },
+    "config": {
+      "type": "object",
+      "description": "Migration configuration",
+      "properties": {
+        "auto_verify": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto verification after each stage"
+        },
+        "human_review": {
+          "type": "boolean",
+          "default": true,
+          "description": "Require human review at checkpoints"
+        },
+        "knowledge_base": {
+          "type": "string",
+          "description": "Path to knowledge base"
+        }
+      }
+    }
+  }
+}

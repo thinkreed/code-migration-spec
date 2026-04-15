@@ -1,0 +1,61 @@
+# 分割索引模板
+
+# 此文件记录大文件分割的索引信息
+# 用于执行阶段的摘要优先生成策略
+
+metadata:
+  project: [项目名称]
+  created: YYYY-MM-DD
+  threshold: 500  # 分割阈值（行数）
+
+large_files:
+  # 示例条目
+  - original: src/main/java/com/example/LargeFile.java
+    lines: 1200                    # 原文件行数
+    split_dir: split/LargeFile/    # 分割文件存放目录
+    framework_file: LargeFile_framework.java  # 框架文件名
+    
+    units:
+      - name: loadData
+        file: LargeFile_loadData.java
+        summary_file: summaries/LargeFile_loadData.md
+        summary: 从配置文件加载用户数据，支持JSON和XML格式
+        lines: 45
+        start_line: 50             # 原文件中的起始行
+        end_line: 95               # 原文件中的结束行
+        
+      - name: processItem
+        file: LargeFile_processItem.java
+        summary_file: summaries/LargeFile_processItem.md
+        summary: 处理单个数据项，应用业务规则
+        lines: 80
+        start_line: 100
+        end_line: 180
+        
+      - name: validateResult
+        file: LargeFile_validateResult.java
+        summary_file: summaries/LargeFile_validateResult.md
+        summary: 验证处理结果，确保数据完整性
+        lines: 35
+        start_line: 185
+        end_line: 220
+
+  # 更多大文件...
+  - original: src/main/java/com/example/AnotherLargeFile.java
+    lines: 800
+    split_dir: split/AnotherLargeFile/
+    framework_file: AnotherLargeFile_framework.java
+    units:
+      - name: initialize
+        file: AnotherLargeFile_initialize.java
+        summary_file: summaries/AnotherLargeFile_initialize.md
+        summary: 初始化系统配置和依赖
+        lines: 60
+        start_line: 30
+        end_line: 90
+
+statistics:
+  total_large_files: 2
+  total_units: 4
+  total_split_lines: 220
+  average_unit_lines: 55

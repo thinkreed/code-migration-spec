@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "artifact.schema.json",
+  "title": "Migration Artifact",
+  "description": "Schema for migration artifact output",
+  "type": "object",
+  "required": ["name", "type", "format", "stage"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Artifact name"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["code", "document", "report", "config", "knowledge"],
+      "description": "Artifact type"
+    },
+    "format": {
+      "type": "string",
+      "enum": ["markdown", "json", "yaml", "source_code"],
+      "description": "Artifact format"
+    },
+    "stage": {
+      "type": "string",
+      "enum": ["preparation", "preprocessing", "task-splitting", "architecture-design", "execution", "verification", "delivery"],
+      "description": "Stage that produced this artifact"
+    },
+    "path": {
+      "type": "string",
+      "description": "File path relative to project root"
+    },
+    "created": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Creation timestamp"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata",
+      "properties": {
+        "size": { "type": "number" },
+        "lines": { "type": "number" },
+        "language": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    }
+  }
+}

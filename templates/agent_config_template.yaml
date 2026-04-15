@@ -1,0 +1,59 @@
+# Agent配置模板
+
+agents:
+  - name: Orchestrator
+    role: 管理者
+    responsibilities:
+      - 任务分配与调度
+      - 进度跟踪与汇报
+      - 异常处理与协调
+    skills:
+      - task-management
+      - progress-tracking
+      - risk-assessment
+
+  - name: Analyst
+    role: 分析师
+    responsibilities:
+      - 代码结构与依赖分析
+      - 业务逻辑提取
+      - 知识总结与文档
+    skills:
+      - code-analysis
+      - architecture-assessment
+      - dependency-analysis
+
+  - name: Converter
+    role: 转换者
+    responsibilities:
+      - 语言转换与代码生成
+      - 框架适配与重构
+      - 资源迁移
+    skills:
+      - code-conversion
+      - language-migration
+      - framework-adaptation
+
+  - name: Validator
+    role: 验证者
+    responsibilities:
+      - 代码规范检查
+      - 功能测试执行
+      - 性能分析
+    skills:
+      - code-verification
+      - testing
+      - performance-optimization
+
+workflow:
+  step1: Orchestrator 接收任务计划，进行任务分配
+  step2: Analyst 分析源代码，输出分析报告
+  step3: Converter 根据分析报告进行代码转换
+  step4: Validator 验证转换结果
+  step5: Validator 验证失败则返回 Converter 修正
+  step6: Validator 验证通过则汇报 Orchestrator
+  step7: Orchestrator 汇报进度，推进下一任务
+
+skill_repository:
+  type: local
+  path: ./skills
