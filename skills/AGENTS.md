@@ -45,6 +45,37 @@ skills/
 │   └── GUIDE.md
 ```
 
+## SKILL METADATA EXTENSIONS
+
+### 条件激活元数据（新增）
+
+每个技能的 YAML frontmatter 现在支持 `activation_conditions` 字段：
+
+```yaml
+---
+name: skill-name
+activation_conditions:
+  source_platform: [android]           # 仅当源平台为 Android 时激活
+  target_platform: [harmonyos]         # 仅当目标平台为 HarmonyOS 时激活
+  migration_type: [full, incremental]  # 支持的迁移类型
+  requires_knowledge: [android-sdk]    # 需要的前置知识
+fallback_for:
+  - when: "source_platform in [ios]"
+    suggest: "use ios-to-harmony-migration instead"
+---
+```
+
+**激活逻辑**:
+```
+if (all activation_conditions met) and
+   (not in fallback_for list):
+  activate skill
+else:
+  hide skill (suggest alternative if available)
+```
+
+**详见**: `spec/schemas/skill-schema.yaml`
+
 ## SKILLS INDEX
 
 | Skill | 阶段 | 输入 | 输出 | 说明 |

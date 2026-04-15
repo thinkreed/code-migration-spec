@@ -242,6 +242,7 @@ public ConfigData loadData(String filePath) throws FileNotFoundException {
 ## 资源引用
 - 代码模板：`templates/code_templates/`
 - 知识库：`knowledge/AGENTS.md`
+- 最佳实践：`knowledge/best_practices/`
 - 分割索引模板：`templates/split_index_template.yaml`
 
 ## 注意事项
@@ -251,3 +252,112 @@ public ConfigData loadData(String filePath) throws FileNotFoundException {
 - 不一致时必须读取源文件修正
 - 模块检查需在代码生成后执行
 - 知识库映射是代码转换的关键依据
+
+---
+
+## 执行后最佳实践沉淀（Auto-Save Triggers）
+
+### 触发条件
+
+当满足以下任一条件时，**必须**执行最佳实践沉淀：
+
+| 触发场景 | 条件 | 动作 |
+|---------|------|------|
+| 成功迁移 | 完成 5+ 文件的成功迁移 | 提取关键决策和解决方案到 `knowledge/best_practices/` |
+| 踩坑解决 | 解决了一个 tricky 的迁移错误 | 记录错误现象、根因分析、解决方案 |
+| 模式发现 | 发现新的代码转换规律 | 创建或更新迁移模式文档 |
+
+### 沉淀流程
+
+**Step 1: 自评估**
+
+在完成迁移后，问自己：
+1. 本次迁移是否涉及新的平台/语言组合？
+2. 是否遇到了文档未覆盖的边界情况？
+3. 是否发现了更优的转换策略？
+
+如果任一答案为"是"，继续 Step 2。
+
+**Step 2: 提取关键信息**
+
+使用以下模板提取最佳实践：
+
+```markdown
+---
+title: [源平台]-to-[目标平台]: [简短描述]
+date: YYYY-MM-DD
+source_platform: [平台名]
+target_platform: [平台名]
+migration_type: [full|incremental|partial]
+tags: [标签1, 标签2]
+---
+
+# [标题]
+
+## 场景描述
+- **源代码**: [描述源代码特征]
+- **目标**: [描述迁移目标]
+- **挑战**: [遇到的核心挑战]
+
+## 解决方案
+
+### 关键决策 1: [决策点]
+- **选项 A**: [描述] - 优点/缺点
+- **选项 B**: [描述] - 优点/缺点
+- **选择**: [最终选择] - 原因
+
+### 具体实施
+[代码示例或步骤说明]
+
+## 经验教训
+- ✅ **DO**: 应该做的事情
+- ❌ **DON'T**: 避免做的事情
+- ⚠️ **WARNING**: 需要注意的陷阱
+
+## 适用范围
+- 适用于: [什么场景可以使用]
+- 不适用于: [什么场景不适用]
+
+## 相关资源
+- 相关 skill: [链接]
+- 参考文档: [链接]
+```
+
+**Step 3: 保存到 pending 目录**
+
+```
+knowledge/best_practices/pending/YYYY-MM-DD-[简短描述].md
+```
+
+使用 `pending/` 目录的原因：
+- 允许后续人工审核
+- 24小时后自动沉淀到正式目录
+- 便于回溯和清理
+
+**Step 4: 标记到迁移日志**
+
+在 `conversion_log.md` 中添加：
+
+```markdown
+## 最佳实践沉淀
+- [ ] 已识别潜在最佳实践: [描述]
+- [ ] 保存到: knowledge/best_practices/pending/[文件名]
+- [ ] 等待用户确认或 24h 后自动沉淀
+```
+
+### 自动沉淀规则
+
+| 时间 | 动作 |
+|------|------|
+| 创建时 | 保存到 `pending/` 目录 |
+| 24h 后 | 自动移动到 `knowledge/best_practices/[platform]/` |
+| 用户拒绝 | 删除或标记为 `rejected/` |
+
+### 质量检查清单
+
+在沉淀前检查：
+- [ ] 内容是否可以从代码直接派生？（如果是，不保存）
+- [ ] 是否有具体的代码示例？
+- [ ] 是否说明了适用场景？
+- [ ] 是否记录了决策过程和原因？
+- [ ] 标签是否准确，便于后续检索？

@@ -1,0 +1,430 @@
+# Skill Schema Definition
+# 定义技能文件的 YAML frontmatter 格式规范
+
+$schema: "http://json-schema.org/draft-07/schema#"
+title: "Code Migration Skill"
+description: "技能文件的元数据格式，支持条件激活和智能可见性控制"
+
+type: object
+required:
+  - name
+  - description
+  - compatibility
+
+properties:
+  # === 基础信息 ===
+  name:
+    type: string
+    description: "技能名称（唯一标识）"
+    pattern: "^[a-z0-9-]+$"
+    examples:
+      - "android-to-harmony-migration"
+      - "react-to-vue-conversion"
+
+  description:
+    type: string
+    description: "技能功能描述"
+    maxLength: 500
+
+  compatibility:
+    type: string
+    description: "兼容的 LLM/Agent 类型"
+    examples:
+      - "Any LLM/Agent"
+      - "Claude Code"
+      - "GPT-4"
+
+  version:
+    type: string
+    description: "技能版本（语义化版本）"
+    pattern: "^\\d+\\.\\d+\\.\\d+$"
+    examples:
+      - "1.0.0"
+      - "1.1.0"
+
+  tags:
+    type: array
+    description: "技能标签（用于分类和检索）"
+    items:
+      type: string
+    examples:
+      - ["code-migration", "execution", "android"]
+      - ["preprocessing", "java", "kotlin"]
+
+  # === 条件激活（高优先级） ===
+  activation_conditions:
+    type: object
+    description: "技能激活的条件限制（满足所有条件才激活）"
+    properties:
+      source_platform:
+        type: array
+        description: "支持的源平台列表"
+        items:
+          type: string
+          enum: ["android", "ios", "web", "flutter", "react-native", "any"]
+        examples:
+          - ["android"]
+          - ["ios", "android"]
+
+      target_platform:
+        type: array
+        description: "支持的目标平台列表"
+        items:
+          type: string
+          enum: ["harmonyos", "web", "android", "ios", "desktop", "any"]
+        examples:
+          - ["harmonyos"]
+          - ["web", "android"]
+
+      migration_type:
+        type: array
+        description: "支持的迁移类型"
+        items:
+          type: string
+          enum: ["full", "incremental", "partial", "module", "any"]
+        examples:
+          - ["full", "incremental"]
+
+      source_language:
+        type: array
+        description: "支持的源语言"
+        items:
+          type: string
+          enum: ["java", "kotlin", "swift", "objective-c", "javascript", "typescript", "dart", "any"]
+        examples:
+          - ["java", "kotlin"]
+
+      target_language:
+        type: array
+        description: "支持的目标语言"
+        items:
+          type: string
+          enum: ["arkts", "ets", "javascript", "typescript", "swift", "kotlin", "any"]
+        examples:
+          - ["arkts", "ets"]
+
+      requires_knowledge:
+        type: array
+        description: "需要的前置知识"
+        items:
+          type: string
+        examples:
+          - ["android-sdk", "harmonyos-api"]
+          - ["react-patterns", "vue-patterns"]
+
+      min_api_version:
+        type: string
+        description: "最低 API 版本要求"
+        examples:
+          - "Android API 21"
+          - "HarmonyOS API 9"
+
+    additionalProperties: false
+
+  # === 可见性控制 ===
+  fallback_for:
+    type: array
+    description: "当这些条件满足时，此技能隐藏（让位于其他技能）"
+    items:
+      type: object
+      properties:
+        when:
+          type: string
+          description: "触发条件表达式"
+          examples:
+            - "source_platform in [ios]"
+            - "target_platform in [web]"
+
+        suggest:
+          type: string
+          description: "建议使用的替代技能"
+          examples:
+            - "use ios-to-harmony-migration instead"
+            - "use react-to-vue instead"
+
+      required:
+        - when
+        - suggest
+
+  requires_toolsets:
+    type: array
+    description: "需要可用的工具集"
+    items:
+      type: string
+      enum: ["terminal", "file_editor", "web_search", "git", "memory"]
+    examples:
+      - ["terminal", "file_editor"]
+
+  fallback_for_toolsets:
+    type: array
+    description: "当这些工具集可用时，此技能隐藏"
+    items:
+      type: string
+    examples:
+      - ["web"]  # 当 web 工具可用时，使用其他技能
+
+  # === 元数据扩展 ===
+  metadata:
+    type: object
+    description: "扩展元数据"
+    properties:
+      domain:
+        type: string
+        description: "技能所属领域"
+        examples:
+          - "software-development"
+          - "data-processing"
+          - "ui-design"
+
+      inputs:
+        type: array
+        description: "技能输入"
+        items:
+          type: object
+          properties:
+            name:
+              type: string
+              description: "输入名称"
+            type:
+              type: string
+              enum: ["artifact", "text", "number", "boolean", "array", "object"]
+            required:
+              type: boolean
+              description: "是否必需"
+            description:
+              type: string
+              description: "输入描述"
+          required:
+            - name
+            - type
+            - description
+
+      outputs:
+        type: array
+        description: "技能输出"
+        items:
+          type: object
+          properties:
+            name:
+              type: string
+              description: "输出名称"
+            type:
+              type: string
+              enum: ["artifact", "text", "number", "boolean", "array", "object"]
+            format:
+              type: string
+              description: "输出格式"
+              examples:
+                - "markdown"
+                - "json"
+                - "directory"
+            description:
+              type: string
+              description: "输出描述"
+          required:
+            - name
+            - type
+            - description
+
+      author:
+        type: string
+        description: "技能作者"
+
+      created_at:
+        type: string
+        format: date
+        description: "创建日期"
+        examples:
+          - "2026-04-15"
+
+      updated_at:
+        type: string
+        format: date
+        description: "最后更新日期"
+        examples:
+          - "2026-04-15"
+
+      trust_level:
+        type: string
+        enum: ["builtin", "trusted", "community", "agent-created"]
+        description: "信任等级"
+        default: "community"
+
+    additionalProperties: true
+
+  # === 平台限制 ===
+  platforms:
+    type: array
+    description: "支持运行此技能的平台"
+    items:
+      type: string
+      enum: ["macos", "linux", "windows", "any"]
+    examples:
+      - ["macos", "linux"]
+      - ["any"]
+
+additionalProperties: false
+
+---
+
+# 使用示例
+
+## 示例 1: Android 到 HarmonyOS 迁移技能
+
+```yaml
+---
+name: android-to-harmony-migration
+description: "将 Android 应用迁移到 HarmonyOS，包括 Activity→UIAbility、View→ArkUI 等转换"
+compatibility: Any LLM/Agent
+version: 1.1.0
+tags: [code-migration, android, harmonyos, arkui]
+
+activation_conditions:
+  source_platform: [android]
+  target_platform: [harmonyos]
+  migration_type: [full, incremental]
+  source_language: [java, kotlin]
+  target_language: [arkts, ets]
+  requires_knowledge: [android-sdk, harmonyos-api]
+  min_api_version: "Android API 21, HarmonyOS API 9"
+
+fallback_for:
+  - when: "source_platform in [ios]"
+    suggest: "use ios-to-harmony-migration instead"
+
+requires_toolsets: [terminal, file_editor, memory]
+platforms: [any]
+
+metadata:
+  domain: software-development
+  inputs:
+    - name: source_code
+      type: artifact
+      required: true
+      description: Android 源代码目录
+    - name: knowledge_base
+      type: artifact
+      required: true
+      description: 迁移知识库
+  outputs:
+    - name: target_code
+      type: artifact
+      format: directory
+      description: 迁移后的 HarmonyOS 代码
+    - name: conversion_log
+      type: artifact
+      format: markdown
+      description: 转换过程日志
+
+  author: code-migration-team
+  created_at: "2026-04-15"
+  trust_level: builtin
+---
+```
+
+## 示例 2: React 到 Vue 迁移技能
+
+```yaml
+---
+name: react-to-vue-migration
+description: "将 React 组件迁移到 Vue 3 组合式 API"
+compatibility: Any LLM/Agent
+version: 1.0.0
+tags: [code-migration, react, vue, frontend]
+
+activation_conditions:
+  source_platform: [web]
+  target_platform: [web]
+  migration_type: [full, incremental, module]
+  source_language: [javascript, typescript]
+  target_language: [javascript, typescript]
+  requires_knowledge: [react-patterns, vue-patterns]
+
+fallback_for:
+  - when: "target_language in [arkts]"
+    suggest: "use react-to-arkui instead"
+
+requires_toolsets: [file_editor, terminal]
+platforms: [any]
+
+metadata:
+  domain: software-development
+  inputs:
+    - name: source_components
+      type: artifact
+      required: true
+      description: React 组件源代码
+  outputs:
+    - name: target_components
+      type: artifact
+      format: directory
+      description: 迁移后的 Vue 组件代码
+
+  trust_level: trusted
+---
+```
+
+---
+
+# 验证规则
+
+## 前端格式验证
+
+```
+验证步骤:
+  1. 检查 YAML 语法是否正确
+  2. 检查必填字段是否存在
+  3. 检查字段类型是否匹配
+  4. 检查枚举值是否有效
+  5. 检查 activation_conditions 逻辑是否自洽
+  6. 检查 fallback_for 表达式是否有效
+```
+
+## 条件激活逻辑
+
+```
+激活判断:
+  if (all activation_conditions met) and
+     (not in fallback_for list):
+    activate skill
+  else:
+    hide skill (suggest alternative if available)
+```
+
+## 版本管理
+
+```
+语义化版本:
+  MAJOR.MINOR.PATCH
+  
+  MAJOR: 不兼容的格式变更
+  MINOR: 向后兼容的功能添加
+  PATCH: 向后兼容的 bug 修复
+
+版本检查:
+  - 加载技能时验证版本
+  - 提示用户更新如果版本过旧
+  - 保留旧版本向后兼容
+```
+
+---
+
+# 注意事项
+
+1. **activation_conditions 是可选的**
+   - 如果不指定，技能对所有平台可见
+   - 建议尽可能指定，避免加载无关技能
+
+2. **fallback_for 用于解决冲突**
+   - 当多个技能都可能激活时，使用此字段决定优先级
+   - 条件表达式应清晰无歧义
+
+3. **trust_level 影响可见性**
+   - builtin: 始终可见，最高优先级
+   - trusted: 默认可见
+   - community: 需用户确认
+   - agent-created: 仅创建者 Agent 可见
+
+4. **保持 frontmatter 简洁**
+   - 只包含必要的元数据
+   - 详细说明放在技能正文中
